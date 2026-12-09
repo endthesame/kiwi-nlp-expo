@@ -1,0 +1,15 @@
+{
+  "name": "kiwi-expo-example",
+  "version": "0.1.0",
+  "private": true,
+  "main": "index.js",
+  "scripts": {
+    "ios": "expo run:ios"
+  },
+  "dependencies": {
+    "expo": "~56.0.24",
+    "kiwi-nlp-expo": "file:../dist/kiwi-nlp-expo-0.1.0.tgz",
+    "react": "19.2.3",
+    "react-native": "0.85.3"
+  }
+}

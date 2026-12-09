@@ -1,0 +1,56 @@
+{
+  "name": "kiwi-nlp-expo",
+  "version": "0.1.0",
+  "description": "On-device Korean morphological analysis with Kiwi for Expo on iOS",
+  "license": "Apache-2.0",
+  "main": "build/index.js",
+  "types": "build/index.d.ts",
+  "files": [
+    "build",
+    "ios",
+    "expo-module.config.json",
+    "NOTICE",
+    "src",
+    "tests",
+    "tsconfig.json",
+    "CHANGELOG.md",
+    "kiwi-upstream.json",
+    "docs/RELEASING.md",
+    "scripts/build-kiwi-ios.sh",
+    "scripts/package-release.sh",
+    "scripts/prepare-model.sh",
+    "scripts/test-native.sh"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "build:ios": "bash scripts/build-kiwi-ios.sh",
+    "prepare:model": "bash scripts/prepare-model.sh",
+    "test": "bash scripts/test-native.sh",
+    "pack:release": "bash scripts/package-release.sh"
+  },
+  "peerDependencies": {
+    "expo": ">=56"
+  },
+  "devDependencies": {
+    "expo": "~56.0.24",
+    "react": "19.2.3",
+    "react-native": "0.85.3",
+    "typescript": "~5.9.3"
+  },
+  "keywords": [
+    "expo",
+    "react-native",
+    "ios",
+    "kiwi",
+    "korean",
+    "morphology"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/endthesame/kiwi-nlp-expo.git"
+  },
+  "homepage": "https://github.com/endthesame/kiwi-nlp-expo#readme",
+  "bugs": {
+    "url": "https://github.com/endthesame/kiwi-nlp-expo/issues"
+  }
+}

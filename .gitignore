@@ -1,0 +1,22 @@
+# Dependencies and generated package output
+node_modules/
+/build/
+/.kiwi-build/
+/dist/
+*.tgz
+
+# Native build products and generated Expo projects
+/ios/Vendor/
+/ios/Resources/
+/example/ios/
+/example/.expo/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+
+# Local settings and logs
+.DS_Store
+.env
+.env.*
+!.env.example
+*.log

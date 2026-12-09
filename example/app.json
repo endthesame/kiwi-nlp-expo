@@ -1,0 +1,8 @@
+{
+  "expo": {
+    "name": "Kiwi Example",
+    "slug": "kiwi-expo-example",
+    "platforms": ["ios"],
+    "ios": { "bundleIdentifier": "dev.kiwiexpo.example" }
+  }
+}

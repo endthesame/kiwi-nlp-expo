@@ -1,0 +1,517 @@
+[
+  {
+    "text": "밥을 먹었다.",
+    "tokens": [
+      {
+        "form": "밥",
+        "tag": "NNG",
+        "start": 0,
+        "len": 1,
+        "end": 1,
+        "base_form": "밥",
+        "lemma": "밥"
+      },
+      {
+        "form": "을",
+        "tag": "JKO",
+        "start": 1,
+        "len": 1,
+        "end": 2,
+        "base_form": "을",
+        "lemma": "을"
+      },
+      {
+        "form": "먹",
+        "tag": "VV",
+        "start": 3,
+        "len": 1,
+        "end": 4,
+        "base_form": "먹",
+        "lemma": "먹다"
+      },
+      {
+        "form": "었",
+        "tag": "EP",
+        "start": 4,
+        "len": 1,
+        "end": 5,
+        "base_form": "었",
+        "lemma": "었"
+      },
+      {
+        "form": "다",
+        "tag": "EF",
+        "start": 5,
+        "len": 1,
+        "end": 6,
+        "base_form": "다",
+        "lemma": "다"
+      },
+      {
+        "form": ".",
+        "tag": "SF",
+        "start": 6,
+        "len": 1,
+        "end": 7,
+        "base_form": "",
+        "lemma": "."
+      }
+    ]
+  },
+  {
+    "text": "공부합니다. 깨끗해요. 사랑스럽다. 돌봐주세요.",
+    "tokens": [
+      {
+        "form": "공부",
+        "tag": "NNG",
+        "start": 0,
+        "len": 2,
+        "end": 2,
+        "base_form": "공부",
+        "lemma": "공부"
+      },
+      {
+        "form": "하",
+        "tag": "XSV",
+        "start": 2,
+        "len": 1,
+        "end": 3,
+        "base_form": "하",
+        "lemma": "하"
+      },
+      {
+        "form": "ᆸ니다",
+        "tag": "EF",
+        "start": 2,
+        "len": 3,
+        "end": 5,
+        "base_form": "ᆸ니다",
+        "lemma": "ᆸ니다"
+      },
+      {
+        "form": ".",
+        "tag": "SF",
+        "start": 5,
+        "len": 1,
+        "end": 6,
+        "base_form": "",
+        "lemma": "."
+      },
+      {
+        "form": "깨끗하",
+        "tag": "VA",
+        "start": 7,
+        "len": 3,
+        "end": 10,
+        "base_form": "깨끗하",
+        "lemma": "깨끗하다"
+      },
+      {
+        "form": "어요",
+        "tag": "EF",
+        "start": 9,
+        "len": 2,
+        "end": 11,
+        "base_form": "어요",
+        "lemma": "어요"
+      },
+      {
+        "form": ".",
+        "tag": "SF",
+        "start": 11,
+        "len": 1,
+        "end": 12,
+        "base_form": "",
+        "lemma": "."
+      },
+      {
+        "form": "사랑",
+        "tag": "NNG",
+        "start": 13,
+        "len": 2,
+        "end": 15,
+        "base_form": "사랑",
+        "lemma": "사랑"
+      },
+      {
+        "form": "스럽",
+        "tag": "XSA-I",
+        "start": 15,
+        "len": 2,
+        "end": 17,
+        "base_form": "스럽",
+        "lemma": "스럽"
+      },
+      {
+        "form": "다",
+        "tag": "EF",
+        "start": 17,
+        "len": 1,
+        "end": 18,
+        "base_form": "다",
+        "lemma": "다"
+      },
+      {
+        "form": ".",
+        "tag": "SF",
+        "start": 18,
+        "len": 1,
+        "end": 19,
+        "base_form": "",
+        "lemma": "."
+      },
+      {
+        "form": "돌보",
+        "tag": "VV",
+        "start": 20,
+        "len": 2,
+        "end": 22,
+        "base_form": "돌보",
+        "lemma": "돌보다"
+      },
+      {
+        "form": "어",
+        "tag": "EC",
+        "start": 21,
+        "len": 1,
+        "end": 22,
+        "base_form": "어",
+        "lemma": "어"
+      },
+      {
+        "form": "주",
+        "tag": "VX",
+        "start": 22,
+        "len": 1,
+        "end": 23,
+        "base_form": "주",
+        "lemma": "주다"
+      },
+      {
+        "form": "세요",
+        "tag": "EF",
+        "start": 23,
+        "len": 2,
+        "end": 25,
+        "base_form": "세요",
+        "lemma": "세요"
+      },
+      {
+        "form": ".",
+        "tag": "SF",
+        "start": 25,
+        "len": 1,
+        "end": 26,
+        "base_form": "",
+        "lemma": "."
+      }
+    ]
+  },
+  {
+    "text": "😀 고양이가 뛴다.",
+    "tokens": [
+      {
+        "form": "😀",
+        "tag": "W_EMOJI",
+        "start": 0,
+        "len": 2,
+        "end": 2,
+        "base_form": "",
+        "lemma": "😀"
+      },
+      {
+        "form": "고양이",
+        "tag": "NNG",
+        "start": 3,
+        "len": 3,
+        "end": 6,
+        "base_form": "고양이",
+        "lemma": "고양이"
+      },
+      {
+        "form": "가",
+        "tag": "JKS",
+        "start": 6,
+        "len": 1,
+        "end": 7,
+        "base_form": "가",
+        "lemma": "가"
+      },
+      {
+        "form": "뛰",
+        "tag": "VV",
+        "start": 8,
+        "len": 1,
+        "end": 9,
+        "base_form": "뛰",
+        "lemma": "뛰다"
+      },
+      {
+        "form": "ᆫ다",
+        "tag": "EF",
+        "start": 8,
+        "len": 2,
+        "end": 10,
+        "base_form": "ᆫ다",
+        "lemma": "ᆫ다"
+      },
+      {
+        "form": ".",
+        "tag": "SF",
+        "start": 10,
+        "len": 1,
+        "end": 11,
+        "base_form": "",
+        "lemma": "."
+      }
+    ]
+  },
+  {
+    "text": "덥고 추워요. 했다.",
+    "tokens": [
+      {
+        "form": "덥",
+        "tag": "VA-I",
+        "start": 0,
+        "len": 1,
+        "end": 1,
+        "base_form": "덥",
+        "lemma": "덥다"
+      },
+      {
+        "form": "고",
+        "tag": "EC",
+        "start": 1,
+        "len": 1,
+        "end": 2,
+        "base_form": "고",
+        "lemma": "고"
+      },
+      {
+        "form": "춥",
+        "tag": "VA-I",
+        "start": 3,
+        "len": 2,
+        "end": 5,
+        "base_form": "춥",
+        "lemma": "춥다"
+      },
+      {
+        "form": "어요",
+        "tag": "EF",
+        "start": 4,
+        "len": 2,
+        "end": 6,
+        "base_form": "어요",
+        "lemma": "어요"
+      },
+      {
+        "form": ".",
+        "tag": "SF",
+        "start": 6,
+        "len": 1,
+        "end": 7,
+        "base_form": "",
+        "lemma": "."
+      },
+      {
+        "form": "하",
+        "tag": "VV",
+        "start": 8,
+        "len": 1,
+        "end": 9,
+        "base_form": "하",
+        "lemma": "하다"
+      },
+      {
+        "form": "었",
+        "tag": "EP",
+        "start": 8,
+        "len": 1,
+        "end": 9,
+        "base_form": "었",
+        "lemma": "었"
+      },
+      {
+        "form": "다",
+        "tag": "EF",
+        "start": 9,
+        "len": 1,
+        "end": 10,
+        "base_form": "다",
+        "lemma": "다"
+      },
+      {
+        "form": ".",
+        "tag": "SF",
+        "start": 10,
+        "len": 1,
+        "end": 11,
+        "base_form": "",
+        "lemma": "."
+      }
+    ]
+  },
+  {
+    "text": "책이다. 책이 아니다. 가고 싶습니다.",
+    "tokens": [
+      {
+        "form": "책",
+        "tag": "NNG",
+        "start": 0,
+        "len": 1,
+        "end": 1,
+        "base_form": "책",
+        "lemma": "책"
+      },
+      {
+        "form": "이",
+        "tag": "VCP",
+        "start": 1,
+        "len": 1,
+        "end": 2,
+        "base_form": "이",
+        "lemma": "이다"
+      },
+      {
+        "form": "다",
+        "tag": "EF",
+        "start": 2,
+        "len": 1,
+        "end": 3,
+        "base_form": "다",
+        "lemma": "다"
+      },
+      {
+        "form": ".",
+        "tag": "SF",
+        "start": 3,
+        "len": 1,
+        "end": 4,
+        "base_form": "",
+        "lemma": "."
+      },
+      {
+        "form": "책",
+        "tag": "NNG",
+        "start": 5,
+        "len": 1,
+        "end": 6,
+        "base_form": "책",
+        "lemma": "책"
+      },
+      {
+        "form": "이",
+        "tag": "JKC",
+        "start": 6,
+        "len": 1,
+        "end": 7,
+        "base_form": "이",
+        "lemma": "이"
+      },
+      {
+        "form": "아니",
+        "tag": "VCN",
+        "start": 8,
+        "len": 2,
+        "end": 10,
+        "base_form": "아니",
+        "lemma": "아니다"
+      },
+      {
+        "form": "다",
+        "tag": "EF",
+        "start": 10,
+        "len": 1,
+        "end": 11,
+        "base_form": "다",
+        "lemma": "다"
+      },
+      {
+        "form": ".",
+        "tag": "SF",
+        "start": 11,
+        "len": 1,
+        "end": 12,
+        "base_form": "",
+        "lemma": "."
+      },
+      {
+        "form": "가",
+        "tag": "VV",
+        "start": 13,
+        "len": 1,
+        "end": 14,
+        "base_form": "가",
+        "lemma": "가다"
+      },
+      {
+        "form": "고",
+        "tag": "EC",
+        "start": 14,
+        "len": 1,
+        "end": 15,
+        "base_form": "고",
+        "lemma": "고"
+      },
+      {
+        "form": "싶",
+        "tag": "VX",
+        "start": 16,
+        "len": 1,
+        "end": 17,
+        "base_form": "싶",
+        "lemma": "싶다"
+      },
+      {
+        "form": "습니다",
+        "tag": "EF",
+        "start": 17,
+        "len": 3,
+        "end": 20,
+        "base_form": "습니다",
+        "lemma": "습니다"
+      },
+      {
+        "form": ".",
+        "tag": "SF",
+        "start": 20,
+        "len": 1,
+        "end": 21,
+        "base_form": "",
+        "lemma": "."
+      }
+    ]
+  },
+  {
+    "text": "한글과 test@example.com",
+    "tokens": [
+      {
+        "form": "한글과",
+        "tag": "NNP",
+        "start": 0,
+        "len": 7,
+        "end": 7,
+        "base_form": "",
+        "lemma": "한글과"
+      },
+      {
+        "form": "test@example.com",
+        "tag": "W_EMAIL",
+        "start": 8,
+        "len": 16,
+        "end": 24,
+        "base_form": "",
+        "lemma": "test@example.com"
+      }
+    ]
+  },
+  {
+    "text": "",
+    "tokens": []
+  },
+  {
+    "text": "   ",
+    "tokens": []
+  }
+]
