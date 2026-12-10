@@ -3,7 +3,12 @@ set -euo pipefail
 
 root="$(cd "$(dirname "$0")/.." && pwd)"
 version="$(node -p 'require(process.argv[1]).version' "$root/package.json")"
-archive="$root/dist/kiwi-nlp-expo-$version.tgz"
+variant="${1:-core}"
+case "$variant" in
+  core|offline) ;;
+  *) echo "Usage: $0 [core|offline]" >&2; exit 1 ;;
+esac
+archive="$root/dist/kiwi-nlp-expo-$version-$variant.tgz"
 consumer="$(mktemp -d "${TMPDIR:-/tmp}/kiwi-expo-consumer.XXXXXX")"
 trap 'rm -rf "$consumer"' EXIT
 
@@ -33,4 +38,8 @@ CI=1 EXPO_OFFLINE=1 xcodebuild \
   ARCHS=arm64 CODE_SIGNING_ALLOWED=NO -quiet build
 app="$consumer/DerivedData/Build/Products/Release-iphonesimulator/KiwiExample.app"
 test -s "$app/main.jsbundle"
-test -s "$app/KiwiExpoModel.bundle/cong.mdl"
+if [[ "$variant" == "offline" ]]; then
+  test -s "$app/KiwiExpoModel.bundle/cong.mdl"
+else
+  test ! -e "$app/KiwiExpoModel.bundle"
+fi

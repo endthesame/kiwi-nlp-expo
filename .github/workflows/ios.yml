@@ -32,12 +32,12 @@ jobs:
         run: npm test
       - name: Build the iOS XCFramework
         run: npm run build:ios
-      - name: Package the offline release
+      - name: Package the core, offline, and ConG archives
         env:
           RELEASE_TAG: ${{ github.ref_type == 'tag' && github.ref_name || '' }}
         run: npm run pack:release
-      - name: Build a fresh Expo app from the packed release
-        run: bash scripts/check-release.sh
+      - name: Build a fresh Expo app from the core package
+        run: bash scripts/check-release.sh core
       - name: Save versioned release files
         if: github.ref_type == 'tag'
         uses: actions/upload-artifact@v7

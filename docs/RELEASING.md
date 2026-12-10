@@ -1,6 +1,6 @@
 # Releasing
 
-The Git repository tracks source, tests, examples, and build scripts. Generated JavaScript, the XCFramework, the model bundle, and release archives are generated outside Git. The release archive contains the compiled module and the offline model.
+The Git repository tracks source, tests, examples, and build scripts. Generated JavaScript, the XCFramework, the model bundle, and release archives are generated outside Git. Each release includes a core archive with the compiled module, an offline archive with the same module and model bundle, and the original ConG model archive. Each archive has a SHA-256 file.
 
 ## Set up the repository
 
@@ -26,16 +26,16 @@ git push -u origin main
 
 ## Publish a release
 
-1. Set the module version in `package.json`, update `package-lock.json`, and add a matching `## [vX.Y.Z]` entry to `CHANGELOG.md`. Update `kiwi-upstream.json` and the parity fixtures when upgrading Kiwi or its model.
+1. Set the module version in `package.json`, update `package-lock.json`, update the archive reference in `example/package.json` and the installation examples in `README.md`, and add a matching `## [vX.Y.Z]` entry to `CHANGELOG.md`. Update `kiwi-upstream.json` and the parity fixtures when upgrading Kiwi or its model.
 2. Push the release commit to `main` and check that the iOS workflow passes.
 3. Push the annotated tag for that commit.
 
 ```sh
-git tag -a v0.1.0 -m "Release v0.1.0"
-git push origin v0.1.0
+git tag -a v0.1.1 -m "Release v0.1.1"
+git push origin v0.1.1
 ```
 
-The tag workflow tests the tagged commit, checks the package by building a clean Expo consumer, and publishes the offline `.tgz` and its SHA-256 file. It uses the repository's built-in GitHub Actions token. Publishing to the npm registry would be a separate workflow.
+The tag workflow tests the tagged commit, builds the XCFramework once, checks a clean Expo consumer with the core package, and publishes all three archives and their SHA-256 files. It uses the repository's built-in GitHub Actions token. Publishing to the npm registry would be a separate workflow.
 
 ## Verify locally
 
@@ -45,7 +45,7 @@ npm run build
 npm test
 npm run build:ios
 npm run pack:release
-bash scripts/check-release.sh
+bash scripts/check-release.sh core
 ```
 
-`npm test` prepares the checksum-verified model for the native tests. Run `npm run prepare:model` explicitly when packaging without running tests. The release package and checksum are written to `dist/`.
+`npm test` prepares the checksum-verified model for the native tests. `npm run pack:release` also prepares that model and writes the archives and checksums to `dist/`. Use `bash scripts/check-release.sh offline` to check the bundled-model variant in a clean Expo app.

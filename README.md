@@ -1,19 +1,26 @@
 # Kiwi for Expo on iOS
 
-`kiwi-nlp-expo` brings on-device Korean morphological analysis to Expo apps. Release `0.1.0` wraps the official [Kiwi C++ v0.25.0](https://github.com/bab2min/Kiwi/releases/tag/v0.25.0) engine and includes its matching ConG model in the offline package. [Upstream build metadata](kiwi-upstream.json) records the exact source commit and model checksum.
+`kiwi-nlp-expo` brings on-device Korean morphological analysis to Expo apps. Release `0.1.1` wraps the official [Kiwi C++ v0.25.0](https://github.com/bab2min/Kiwi/releases/tag/v0.25.0) engine and includes its matching ConG model in the offline package. [Upstream build metadata](kiwi-upstream.json) records the exact source commit and model checksum.
 
 ## Install
 
 Requires iOS 16.4 or later and an Expo app with a custom native build. Expo SDK 56 is the tested version. The native module requires a development or release build of your app.
 
-Download `kiwi-nlp-expo-0.1.0.tgz` and its checksum from [GitHub Releases](https://github.com/endthesame/kiwi-nlp-expo/releases). From your app directory, install the archive and rebuild the app.
+Choose an npm-compatible archive from [GitHub Releases](https://github.com/endthesame/kiwi-nlp-expo/releases/tag/v0.1.1).
+
+| Archive | Model delivery |
+| --- | --- |
+| `kiwi-nlp-expo-0.1.1-core.tgz` | Includes the compiled XCFramework. Your app provides the model files at runtime. |
+| `kiwi-nlp-expo-0.1.1-offline.tgz` | Includes the same XCFramework and the ConG model. Analysis is available offline after installation. |
+
+From your app directory, install one archive and rebuild the app.
 
 ```sh
-npm install /path/to/kiwi-nlp-expo-0.1.0.tgz
+npm install /path/to/kiwi-nlp-expo-0.1.1-offline.tgz
 npx expo run:ios
 ```
 
-The archive includes the compiled XCFramework and model files. Analysis works offline once the app is installed.
+To use the core archive, substitute `kiwi-nlp-expo-0.1.1-core.tgz` and follow the model download instructions below.
 
 ## Usage
 
@@ -35,13 +42,29 @@ console.log(tokens.find(token => token.tag === 'VV'));
 
 ## Models
 
-The bundled `cong` model is the default. `cong-global` uses the same model file with global context enabled. Both require the shared morphology and dictionary files from the same model archive.
+`cong` is the default model type. `cong-global` uses the same model file with global context enabled. Both require the shared morphology and dictionary files from the same model archive.
 
 Set `modelPath` to an absolute path or a local `file://` URI to use a directory managed by your app. `knlm` and `sbg` require compatible model files that are not in the bundled archive. The native module attempts only the selected model type.
 
+### Download ConG at runtime
+
+Use the versioned model assets from this repository's release.
+
+- [ConG model archive for Kiwi v0.25.0](https://github.com/endthesame/kiwi-nlp-expo/releases/download/v0.1.1/kiwi_model_v0.25.0_base.tgz)
+- [SHA-256 checksum](https://github.com/endthesame/kiwi-nlp-expo/releases/download/v0.1.1/kiwi_model_v0.25.0_base.tgz.sha256)
+
+The model asset is the original upstream archive. Pin the versioned download URL and the SHA-256 from [`kiwi-upstream.json`](kiwi-upstream.json) in your app. Download once, verify the archive, and extract it to app-managed persistent storage. Pass the extracted `models/cong/base` directory, which contains `cong.mdl`, `sj.morph`, and the dictionaries, to Kiwi.
+
+```ts
+const kiwi = new Kiwi({ modelType: 'cong', modelPath: localModelDirectory });
+const tokens = await kiwi.tokenize('밥을 먹었다.');
+```
+
+Your app handles downloading, extraction, and storage. Later sessions can reuse the extracted directory offline. `unload()` releases the analyzer from memory. The app can delete the downloaded files separately.
+
 ## Feature status
 
-| Feature | Status in 0.1.0 |
+| Feature | Status in 0.1.1 |
 | --- | --- |
 | iOS | Implemented and tested on the iPhone 17 simulator. The XCFramework includes an iPhone slice. |
 | Top-ranked morphological tokenization | Implemented |
@@ -61,7 +84,6 @@ Install Node.js 24, Xcode with the iOS SDK, CocoaPods, and CMake on macOS.
 npm ci
 npm run build
 npm run build:ios
-npm run prepare:model
 npm run pack:release
 npm --prefix example install --no-package-lock
 npm --prefix example run ios
