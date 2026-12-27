@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## [v0.2.0]
+
+Rebuild your iOS app after upgrading to register both new native methods. Existing ConG downloads for Kiwi v0.25.0 can be reused.
 
 - Add `analyze(text, topN)` for ranked token sequences and their Kiwi scores.
 - Add `splitIntoSents(text)` for sentence text and UTF-16 offsets.

@@ -1,26 +1,26 @@
 # Kiwi for Expo on iOS
 
-`kiwi-nlp-expo` brings on-device Korean morphological analysis to Expo apps. Release `0.1.1` wraps the official [Kiwi C++ v0.25.0](https://github.com/bab2min/Kiwi/releases/tag/v0.25.0) engine and includes its matching ConG model in the offline package. [Upstream build metadata](kiwi-upstream.json) records the exact source commit and model checksum.
+`kiwi-nlp-expo` brings on-device Korean morphological analysis to Expo apps. Release `0.2.0` wraps the official [Kiwi C++ v0.25.0](https://github.com/bab2min/Kiwi/releases/tag/v0.25.0) engine and includes its matching ConG model in the offline package. [Upstream build metadata](kiwi-upstream.json) records the exact source commit and model checksum.
 
 ## Install
 
 Requires iOS 16.4 or later and an Expo app with a custom native build. Expo SDK 56 is the tested version. The native module requires a development or release build of your app.
 
-Choose an npm-compatible archive from [GitHub Releases](https://github.com/endthesame/kiwi-nlp-expo/releases/tag/v0.1.1).
+Choose an npm-compatible archive from [GitHub Releases](https://github.com/endthesame/kiwi-nlp-expo/releases/tag/v0.2.0).
 
 | Archive | Model delivery |
 | --- | --- |
-| `kiwi-nlp-expo-0.1.1-core.tgz` | Includes the compiled XCFramework. Your app provides the model files at runtime. |
-| `kiwi-nlp-expo-0.1.1-offline.tgz` | Includes the same XCFramework and the ConG model. Analysis is available offline after installation. |
+| `kiwi-nlp-expo-0.2.0-core.tgz` | Includes the compiled XCFramework. Your app provides the model files at runtime. |
+| `kiwi-nlp-expo-0.2.0-offline.tgz` | Includes the same XCFramework and the ConG model. Analysis is available offline after installation. |
 
 From your app directory, install one archive and rebuild the app.
 
 ```sh
-npm install /path/to/kiwi-nlp-expo-0.1.1-offline.tgz
+npm install /path/to/kiwi-nlp-expo-0.2.0-offline.tgz
 npx expo run:ios
 ```
 
-To use the core archive, substitute `kiwi-nlp-expo-0.1.1-core.tgz` and follow the model download instructions below.
+To use the core archive, substitute `kiwi-nlp-expo-0.2.0-core.tgz` and follow the model download instructions below.
 
 ## Usage
 
@@ -40,9 +40,9 @@ console.log(tokens.find(token => token.tag === 'VV'));
 
 `form`, `tag`, `base_form`, and `lemma` follow the Kiwipiepy token conventions. Each lemma belongs to a morpheme. Positions are zero-based UTF-16 code units, with an exclusive `end`, so you can use `text.slice(start, end)`. Token spans can overlap.
 
-### Ranked analyses and sentence splitting (unreleased)
+### Ranked analyses and sentence splitting
 
-These methods require a native build from the current source. The v0.1.1 archives predate both methods.
+Rebuild your iOS app after upgrading to 0.2.0 to register both new native methods.
 
 ```ts
 const text = '🍚 밥을 먹었다.  집에 갔다.';
@@ -69,8 +69,8 @@ Set `modelPath` to an absolute path or a local `file://` URI to use a directory 
 
 Use the versioned model assets from this repository's release.
 
-- [ConG model archive for Kiwi v0.25.0](https://github.com/endthesame/kiwi-nlp-expo/releases/download/v0.1.1/kiwi_model_v0.25.0_base.tgz)
-- [SHA-256 checksum](https://github.com/endthesame/kiwi-nlp-expo/releases/download/v0.1.1/kiwi_model_v0.25.0_base.tgz.sha256)
+- [ConG model archive for Kiwi v0.25.0](https://github.com/endthesame/kiwi-nlp-expo/releases/download/v0.2.0/kiwi_model_v0.25.0_base.tgz)
+- [SHA-256 checksum](https://github.com/endthesame/kiwi-nlp-expo/releases/download/v0.2.0/kiwi_model_v0.25.0_base.tgz.sha256)
 
 The model asset is the original upstream archive. Pin the versioned download URL and the SHA-256 from [`kiwi-upstream.json`](kiwi-upstream.json) in your app. Download once, verify the archive, and extract it to app-managed persistent storage. Pass the extracted `models/cong/base` directory, which contains `cong.mdl`, `sj.morph`, and the dictionaries, to Kiwi.
 
@@ -89,7 +89,7 @@ Your app handles downloading, extraction, and storage. Later sessions can reuse 
 | Top-ranked morphological tokenization | Implemented |
 | POS tags, base forms, lemmas, and token positions | Implemented |
 | Model selection, lazy loading, and unloading | Implemented |
-| Multiple ranked analyses with scores and sentence splitting | Implemented on main (unreleased) |
+| Multiple ranked analyses with scores and sentence splitting | Implemented in 0.2.0 |
 | User dictionaries, typo correction, and spacing | Unavailable |
 | Android and web | Out of scope for this release |
 
