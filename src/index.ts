@@ -22,7 +22,20 @@ export interface Token {
   lemma: string;
 }
 
+export type Analysis = [tokens: Token[], score: number];
+
+export interface Sentence {
+  text: string;
+  /** Inclusive start and exclusive end in UTF-16 code units. */
+  start: number;
+  end: number;
+}
+
 interface NativeKiwi {
+  analyze(
+    text: string, topN: number, model: ModelType, path: string | null
+  ): Promise<{ tokens: Token[]; score: number }[]>;
+  splitIntoSents(text: string, model: ModelType, path: string | null): Promise<Sentence[]>;
   prepare(model: ModelType, path: string | null): Promise<void>;
   tokenize(text: string, model: ModelType, path: string | null): Promise<Token[]>;
   unload(model: ModelType, path: string | null): Promise<void>;
@@ -37,13 +50,28 @@ export class Kiwi {
     this.path = modelPath ?? null;
   }
 
-  /** Optionally load the selected model before the first tokenize call. */
+  /** Optionally load the selected model before the first analysis. */
   async prepare(): Promise<void> {
     await requireNativeModule<NativeKiwi>('KiwiExpo').prepare(this.model, this.path);
   }
 
   async tokenize(text: string): Promise<Token[]> {
     return requireNativeModule<NativeKiwi>('KiwiExpo').tokenize(text, this.model, this.path);
+  }
+
+  /** Return up to topN analyses in descending score order. */
+  async analyze(text: string, topN = 1): Promise<Analysis[]> {
+    if (!Number.isInteger(topN) || topN < 1 || topN > 100) {
+      throw new RangeError('topN must be an integer between 1 and 100');
+    }
+    const results = await requireNativeModule<NativeKiwi>('KiwiExpo').analyze(
+      text, topN, this.model, this.path
+    );
+    return results.map(({ tokens, score }) => [tokens, score]);
+  }
+
+  async splitIntoSents(text: string): Promise<Sentence[]> {
+    return requireNativeModule<NativeKiwi>('KiwiExpo').splitIntoSents(text, this.model, this.path);
   }
 
   /** Release this model if it is currently loaded. Future calls can reload it. */

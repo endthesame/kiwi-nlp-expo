@@ -11,6 +11,17 @@ struct KiwiToken: Codable, Equatable {
   let lemma: String
 }
 
+struct KiwiAnalysis {
+  let tokens: [KiwiToken]
+  let score: Float
+}
+
+struct KiwiSentence: Equatable {
+  let text: String
+  let start: Int
+  let end: Int
+}
+
 enum KiwiEngineError: LocalizedError {
   case unsupportedModel(String)
   case missingModel(String)
@@ -71,18 +82,55 @@ final class KiwiEngine {
     kiwi_close(handle)
   }
 
-  func tokenize(_ text: String) throws -> [KiwiToken] {
-    guard !text.isEmpty else { return [] }
+  private static let matchOptions = Int32(KIWI_MATCH_ALL | KIWI_MATCH_OOV_CHR_MODEL)
+
+  private static func input(_ text: String) throws -> [UInt16] {
     var utf16 = Array(text.utf16)
     guard !utf16.contains(0) else { throw KiwiEngineError.invalidText }
     utf16.append(0)
+    return utf16
+  }
+
+  func splitIntoSents(_ text: String) throws -> [KiwiSentence] {
+    guard !text.isEmpty else { return [] }
+    let input = try Self.input(text)
+    guard let result = input.withUnsafeBufferPointer({
+      kiwi_split_into_sents_w(handle, $0.baseAddress, Self.matchOptions, nil)
+    }) else {
+      throw Self.failure("Kiwi could not split the text")
+    }
+    defer { kiwi_ss_close(result) }
+
+    let count = kiwi_ss_size(result)
+    guard count >= 0 else { throw Self.failure("Kiwi could not read the sentence count") }
+    return try (0..<count).map { index in
+      let start = Int(kiwi_ss_begin_position(result, index))
+      let end = Int(kiwi_ss_end_position(result, index))
+      guard start >= 0, end >= start, end < input.count else {
+        throw KiwiEngineError.nativeFailure("Kiwi returned an invalid sentence range")
+      }
+      let sentence = String(decoding: input[start..<end], as: UTF16.self)
+      return KiwiSentence(text: sentence, start: start, end: end)
+    }
+  }
+
+  func tokenize(_ text: String) throws -> [KiwiToken] {
+    try analyze(text, topN: 1).first?.tokens ?? []
+  }
+
+  func analyze(_ text: String, topN: Int) throws -> [KiwiAnalysis] {
+    guard (1...100).contains(topN) else {
+      throw KiwiEngineError.nativeFailure("topN must be between 1 and 100")
+    }
+    guard !text.isEmpty else { return [KiwiAnalysis(tokens: [], score: 0)] }
+    let utf16 = try Self.input(text)
 
     var options = kiwi_analyze_option_t()
-    options.match_options = Int32(KIWI_MATCH_ALL | KIWI_MATCH_OOV_CHR_MODEL)
+    options.match_options = Self.matchOptions
     options.dialect_cost = 3
     options.typo_threshold = 2.5
     guard let result = utf16.withUnsafeBufferPointer({
-      kiwi_analyze_w(handle, $0.baseAddress, 1, options, nil)
+      kiwi_analyze_w(handle, $0.baseAddress, Int32(topN), options, nil)
     }) else {
       throw Self.failure("Kiwi could not tokenize the text")
     }
@@ -90,14 +138,22 @@ final class KiwiEngine {
 
     let candidates = kiwi_res_size(result)
     guard candidates >= 0 else { throw Self.failure("Kiwi could not read the analysis") }
-    guard candidates > 0 else { return [] }
-    let count = kiwi_res_word_num(result, 0)
+    return try (0..<candidates).map { candidate in
+      KiwiAnalysis(
+        tokens: try tokens(result, candidate: candidate),
+        score: kiwi_res_prob(result, candidate)
+      )
+    }
+  }
+
+  private func tokens(_ result: kiwi_res_h, candidate: Int32) throws -> [KiwiToken] {
+    let count = kiwi_res_word_num(result, candidate)
     guard count >= 0 else { throw Self.failure("Kiwi could not read the token count") }
 
     return try (0..<count).map { index in
-      guard let formPointer = kiwi_res_form(result, 0, index),
-            let tagPointer = kiwi_res_tag(result, 0, index),
-            let info = kiwi_res_token_info(result, 0, index) else {
+      guard let formPointer = kiwi_res_form(result, candidate, index),
+            let tagPointer = kiwi_res_tag(result, candidate, index),
+            let info = kiwi_res_token_info(result, candidate, index) else {
         throw Self.failure("Kiwi could not read a token")
       }
       let form = String(cString: formPointer)
@@ -106,13 +162,14 @@ final class KiwiEngine {
       let length = Int(info.pointee.length)
       return KiwiToken(
         form: form, tag: tag, start: start, len: length, end: start + length,
-        base_form: baseForm(result: result, index: index), lemma: Self.lemma(form: form, tag: tag)
+        base_form: baseForm(result: result, candidate: candidate, index: index),
+        lemma: Self.lemma(form: form, tag: tag)
       )
     }
   }
 
-  private func baseForm(result: kiwi_res_h, index: Int32) -> String {
-    let id = kiwi_res_morpheme_id(result, 0, index, handle)
+  private func baseForm(result: kiwi_res_h, candidate: Int32, index: Int32) -> String {
+    let id = kiwi_res_morpheme_id(result, candidate, index, handle)
     guard id >= 0 else { return "" }
     let morpheme = kiwi_get_morpheme_info(handle, UInt32(id))
     let baseID = morpheme.orig_morpheme_id == 0 ? UInt32(id) : morpheme.orig_morpheme_id

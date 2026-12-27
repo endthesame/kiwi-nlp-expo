@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Add `analyze(text, topN)` for ranked token sequences and their Kiwi scores.
+- Add `splitIntoSents(text)` for sentence text and UTF-16 offsets.
+
 ## [v0.1.1]
 
 - Ship a core archive for apps that manage model downloads and an offline archive with ConG bundled.

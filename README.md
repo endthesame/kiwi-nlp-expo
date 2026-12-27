@@ -35,10 +35,29 @@ console.log(tokens.find(token => token.tag === 'VV'));
 ```
 
 - `tokenize(text)` returns the highest-ranked analysis as tokens.
-- `prepare()` loads the selected model in advance. The first call to `tokenize()` otherwise loads it lazily.
+- `prepare()` loads the selected model in advance. Otherwise, the first analysis or sentence split loads it lazily.
 - `unload()` releases the selected model if it is active. The native module holds one analyzer in memory and releases it when another model is selected.
 
 `form`, `tag`, `base_form`, and `lemma` follow the Kiwipiepy token conventions. Each lemma belongs to a morpheme. Positions are zero-based UTF-16 code units, with an exclusive `end`, so you can use `text.slice(start, end)`. Token spans can overlap.
+
+### Ranked analyses and sentence splitting (unreleased)
+
+These methods require a native build from the current source. The v0.1.1 archives predate both methods.
+
+```ts
+const text = '🍚 밥을 먹었다.  집에 갔다.';
+const sentences = await kiwi.splitIntoSents(text);
+// [{ text: '🍚 밥을 먹었다.', start: 0, end: 10 },
+//  { text: '집에 갔다.', start: 12, end: 18 }]
+
+for (const [tokens, score] of await kiwi.analyze('밥을 먹었다.', 3)) {
+  console.log(score, tokens.map(token => token.lemma));
+}
+```
+
+`splitIntoSents(text)` returns sentence spans in the original text. Use `text.slice(start, end)` to retrieve each sentence. When analyzing a sentence separately, add its `start` to token offsets to locate them in the original text.
+
+`analyze(text, topN = 1)` returns up to `topN` pairs of tokens and a model score, highest first. Pass an integer from 1 to 100. For the same input, a higher score means Kiwi prefers that analysis.
 
 ## Models
 
@@ -64,14 +83,14 @@ Your app handles downloading, extraction, and storage. Later sessions can reuse 
 
 ## Feature status
 
-| Feature | Status in 0.1.1 |
+| Feature | Status |
 | --- | --- |
 | iOS | Implemented and tested on the iPhone 17 simulator. The XCFramework includes an iPhone slice. |
 | Top-ranked morphological tokenization | Implemented |
 | POS tags, base forms, lemmas, and token positions | Implemented |
 | Model selection, lazy loading, and unloading | Implemented |
-| Multiple ranked analyses with scores | Out of scope for this release |
-| Sentence splitting, user dictionaries, typo correction, and spacing | Out of scope for this release |
+| Multiple ranked analyses with scores and sentence splitting | Implemented on main (unreleased) |
+| User dictionaries, typo correction, and spacing | Unavailable |
 | Android and web | Out of scope for this release |
 
 [Changelog](CHANGELOG.md)
