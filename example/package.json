@@ -8,7 +8,7 @@
   },
   "dependencies": {
     "expo": "~56.0.24",
-    "kiwi-nlp-expo": "file:../dist/kiwi-nlp-expo-0.2.0-offline.tgz",
+    "kiwi-nlp-expo": "file:../dist/kiwi-nlp-expo-0.3.0-offline.tgz",
     "react": "19.2.3",
     "react-native": "0.85.3"
   }

@@ -61,6 +61,7 @@ struct KiwiModel: Equatable {
 }
 
 final class KiwiEngine {
+  static let version = String(cString: kiwi_version())
   private let handle: kiwi_h
 
   init(model: KiwiModel) throws {
@@ -157,7 +158,11 @@ final class KiwiEngine {
         throw Self.failure("Kiwi could not read a token")
       }
       let form = String(cString: formPointer)
-      let tag = String(cString: tagPointer)
+      var tag = String(cString: tagPointer)
+      // Kiwipiepy also marks regular predicates with the ambiguous stem 이르.
+      if form == "이르", ["VV", "VA", "VX", "XSA"].contains(tag) {
+        tag += "-R"
+      }
       let start = Int(info.pointee.chr_position)
       let length = Int(info.pointee.length)
       return KiwiToken(

@@ -26,6 +26,7 @@ function App() {
     <ScrollView contentInsetAdjustmentBehavior="automatic" contentContainerStyle={{ padding: 24 }}>
       <View style={{ gap: 16 }}>
         <Text style={{ fontSize: 24 }}>{input}</Text>
+        <Text>Kiwi {Kiwi.engineVersion} · Recommended ConG {Kiwi.recommendedModel.version}</Text>
         <Text style={{ fontSize: 17 }}>{result}</Text>
       </View>
     </ScrollView>

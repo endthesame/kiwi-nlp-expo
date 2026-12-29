@@ -8,6 +8,10 @@ public final class KiwiExpoModule: Module {
   public func definition() -> ModuleDefinition {
     Name("KiwiExpo")
 
+    Constant("engineVersion") {
+      KiwiEngine.version
+    }
+
     AsyncFunction("prepare") { (modelType: String, modelPath: String?) in
       let model = try Self.model(type: modelType, path: modelPath)
       try self.cache.withEngine(for: model) { _ in }

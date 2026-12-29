@@ -31,8 +31,8 @@ git push -u origin main
 3. Push the annotated tag for that commit.
 
 ```sh
-git tag -a v0.2.0 -m "Release v0.2.0"
-git push origin v0.2.0
+git tag -a v0.3.0 -m "Release v0.3.0"
+git push origin v0.3.0
 ```
 
 The tag workflow tests the tagged commit, builds the XCFramework once, checks a clean Expo consumer with the core package, and publishes all three archives and their SHA-256 files. It uses the repository's built-in GitHub Actions token. Publishing to the npm registry would be a separate workflow.

@@ -1,5 +1,10 @@
 import { requireNativeModule } from 'expo';
 
+const upstream: { tag: string; modelArchive: string; modelSha256: string } =
+  require('../kiwi-upstream.json');
+const pkg: { version: string; repository: { url: string } } = require('../package.json');
+const repository = pkg.repository.url.replace(/\.git$/, '');
+
 export type ModelType = 'cong' | 'cong-global' | 'knlm' | 'sbg';
 
 export interface KiwiOptions {
@@ -32,6 +37,7 @@ export interface Sentence {
 }
 
 interface NativeKiwi {
+  readonly engineVersion: string;
   analyze(
     text: string, topN: number, model: ModelType, path: string | null
   ): Promise<{ tokens: Token[]; score: number }[]>;
@@ -42,6 +48,20 @@ interface NativeKiwi {
 }
 
 export class Kiwi {
+  /** Version of the native Kiwi library linked into the installed app. */
+  static get engineVersion(): string {
+    return requireNativeModule<NativeKiwi>('KiwiExpo').engineVersion;
+  }
+
+  /** Official ConG download for this package, independent of the active model. */
+  static readonly recommendedModel = Object.freeze({
+    modelType: 'cong',
+    version: upstream.tag.slice(1),
+    archive: upstream.modelArchive,
+    sha256: upstream.modelSha256,
+    url: `${repository}/releases/download/v${pkg.version}/${upstream.modelArchive}`,
+  });
+
   private readonly model: ModelType;
   private readonly path: string | null;
 

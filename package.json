@@ -1,6 +1,6 @@
 {
   "name": "kiwi-nlp-expo",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "On-device Korean morphological analysis with Kiwi for Expo on iOS",
   "license": "Apache-2.0",
   "main": "build/index.js",

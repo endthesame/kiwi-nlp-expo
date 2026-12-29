@@ -98,13 +98,22 @@
         "lemma": "."
       },
       {
-        "form": "깨끗하",
-        "tag": "VA",
+        "form": "깨끗",
+        "tag": "XR",
         "start": 7,
-        "len": 3,
+        "len": 2,
+        "end": 9,
+        "base_form": "깨끗",
+        "lemma": "깨끗"
+      },
+      {
+        "form": "하",
+        "tag": "XSA",
+        "start": 9,
+        "len": 1,
         "end": 10,
-        "base_form": "깨끗하",
-        "lemma": "깨끗하다"
+        "base_form": "하",
+        "lemma": "하"
       },
       {
         "form": "어요",
@@ -513,5 +522,96 @@
   {
     "text": "   ",
     "tokens": []
+  },
+  {
+    "text": "자신이 키가 훨씬 더",
+    "tokens": [
+      {
+        "form": "자신",
+        "tag": "NNG",
+        "start": 0,
+        "len": 2,
+        "end": 2,
+        "base_form": "자신",
+        "lemma": "자신"
+      },
+      {
+        "form": "이",
+        "tag": "JKS",
+        "start": 2,
+        "len": 1,
+        "end": 3,
+        "base_form": "이",
+        "lemma": "이"
+      },
+      {
+        "form": "키",
+        "tag": "NNG",
+        "start": 4,
+        "len": 1,
+        "end": 5,
+        "base_form": "키",
+        "lemma": "키"
+      },
+      {
+        "form": "가",
+        "tag": "JKS",
+        "start": 5,
+        "len": 1,
+        "end": 6,
+        "base_form": "가",
+        "lemma": "가"
+      },
+      {
+        "form": "훨씬",
+        "tag": "MAG",
+        "start": 7,
+        "len": 2,
+        "end": 9,
+        "base_form": "훨씬",
+        "lemma": "훨씬"
+      },
+      {
+        "form": "더",
+        "tag": "MAG",
+        "start": 10,
+        "len": 1,
+        "end": 11,
+        "base_form": "더",
+        "lemma": "더"
+      }
+    ]
+  },
+  {
+    "text": "이른 아침",
+    "tokens": [
+      {
+        "form": "이르",
+        "tag": "VA-R",
+        "start": 0,
+        "len": 2,
+        "end": 2,
+        "base_form": "이르",
+        "lemma": "이르다"
+      },
+      {
+        "form": "ᆫ",
+        "tag": "ETM",
+        "start": 1,
+        "len": 1,
+        "end": 2,
+        "base_form": "ᆫ",
+        "lemma": "ᆫ"
+      },
+      {
+        "form": "아침",
+        "tag": "NNG",
+        "start": 3,
+        "len": 2,
+        "end": 5,
+        "base_form": "아침",
+        "lemma": "아침"
+      }
+    ]
   }
 ]

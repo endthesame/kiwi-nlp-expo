@@ -9,6 +9,7 @@ private struct Fixture: Decodable {
 struct KiwiEngineTests {
   static func main() throws {
     let arguments = CommandLine.arguments
+    precondition(KiwiEngine.version == "0.26.0", "Unexpected engine: \(KiwiEngine.version)")
     let modelDirectory = URL(fileURLWithPath: arguments[1], isDirectory: true)
     let fixturesURL = URL(fileURLWithPath: arguments[2])
     let fixtures = try JSONDecoder().decode([Fixture].self, from: Data(contentsOf: fixturesURL))
@@ -25,13 +26,13 @@ struct KiwiEngineTests {
     }
 
     try cache.withEngine(for: cong) { engine in
-      // Reference scores and tags from Kiwipiepy 0.25.0 with ConG.
+      // Reference scores and tags from Kiwipiepy 0.26.0 with ConG.
       let analyses = try engine.analyze("밥을 먹었다.", topN: 3)
       let best = try engine.tokenize("밥을 먹었다.")
       precondition(analyses.count == 3 && analyses[0].tokens == best)
       precondition(analyses[1].tokens[2].tag == "VX")
       precondition(analyses[2].tokens[4].tag == "EC")
-      let scores: [Float] = [-14.03477, -21.66564, -24.08480]
+      let scores: [Float] = [-14.94496, -24.42006, -24.89893]
       for (analysis, expected) in zip(analyses, scores) {
         precondition(abs(analysis.score - expected) < 0.01, "Unexpected score: \(analysis.score)")
       }
@@ -40,6 +41,11 @@ struct KiwiEngineTests {
       precondition(sentences == [
         KiwiSentence(text: "🍚 밥을 먹었다.", start: 0, end: 10),
         KiwiSentence(text: "집에 갔다.", start: 12, end: 18)
+      ])
+      let trailingEmoji = try engine.splitIntoSents("좋다! 😀 다음 문장.")
+      precondition(trailingEmoji == [
+        KiwiSentence(text: "좋다! 😀", start: 0, end: 6),
+        KiwiSentence(text: "다음 문장.", start: 7, end: 13)
       ])
       let empty = try engine.analyze("", topN: 3)
       precondition(empty.count == 1 && empty[0].tokens.isEmpty && empty[0].score == 0)

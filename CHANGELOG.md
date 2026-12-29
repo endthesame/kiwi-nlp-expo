@@ -1,5 +1,13 @@
 # Changelog
 
+## [v0.3.0]
+
+- Upgrade the iOS engine and recommended ConG model to [Kiwi v0.26.0](https://github.com/bab2min/Kiwi/releases/tag/v0.26.0). Rebuild the native app after upgrading.
+- Expose `Kiwi.engineVersion` and `Kiwi.recommendedModel` with the model version, archive name, GitHub Releases URL and SHA-256 digest.
+- Keep sentence-final emoji with the preceding sentence and improve recognition of the noun `키` with the new model.
+- Match Kiwipiepy's regular predicate tags for the stem `이르`.
+- Core apps can load the previous official ConG 0.25.0 directory in the tested cases. Update the model to get the new tokenization and scores. The offline package includes ConG 0.26.0.
+
 ## [v0.2.0]
 
 Rebuild your iOS app after upgrading to register both new native methods. Existing ConG downloads for Kiwi v0.25.0 can be reused.
